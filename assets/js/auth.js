@@ -87,8 +87,9 @@
         });
       } catch (e) {
         if (e.status === 401) throw new Error('Código recusado.');
-        if (e.status) throw e;
-        /* sem API: cai no modo local */
+        /* 404/405: hospedagem estática sem API (GitHub Pages). Rede fora: idem.
+           Qualquer outro erro do servidor sobe — não mascaramos falha de API. */
+        if (e.status && e.status !== 404 && e.status !== 405) throw e;
       }
     }
 
