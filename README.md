@@ -130,6 +130,25 @@ terceiro. O token fica no servidor.
 o token expira em 60 dias e precisa ser renovado. Nada disso é contornável —
 é o desenho da Meta.
 
+### Caminho B — sem conta profissional (instaloader)
+
+É o caminho que já está ativo por padrão. Lê perfil público sem token e sem
+app da Meta:
+
+```
+pip install instaloader
+```
+
+Para subir o limite e abrir story, seguidor e feed completo, cole o cookie de
+um navegador logado no Instagram:
+
+```
+IG_SESSIONID=<valor do cookie sessionid em instagram.com>
+```
+
+Sem sessão, o Instagram limita consultas anônimas e pode pedir login em alguns
+perfis. Nesse caso o painel devolve a mensagem exata — não dado inventado.
+
 ---
 
 ## 4. WhatsApp: a ponte
@@ -183,6 +202,9 @@ troque o burner. Use um número dedicado, nunca o pessoal.
    ```
 
 5. Painel → Configuração → **Testar Telegram**.
+
+Se `TELEGRAM_CHAT_ID` estiver vazio, a API descobre o chat sozinha na primeira
+mensagem enviada ao bot (`/start`). Basta abrir o bot, mandar `/start` e testar.
 
 Todo evento recebido pela API dispara alerta no canal configurado.
 

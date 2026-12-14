@@ -192,7 +192,7 @@ def saude() -> dict:
     return {
         "status": "ok",
         "versao": VERSAO,
-        "instagram": "configurado" if ig.configurado() else "sem token",
+        "instagram": ig.modo(),
         "whatsapp": "ponte ativa" if ponte_viva else "sem sinal",
         "alvos": len(db.listar_alvos()),
         "eventos": len(db.listar_eventos(limite=1000)),
@@ -366,9 +366,32 @@ def abrir_laudo(arquivo: str, papel: str = Depends(sessao)):
 
 # ---------------------------------------------------------------- telegram
 
+def _chat_id() -> str:
+    """Chat configurado no .env; se vazio, pega o primeiro que falou com o bot."""
+    fixo = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if fixo:
+        return fixo
+
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        return ""
+
+    try:
+        resposta = httpx.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=8)
+        for item in resposta.json().get("result") or []:
+            chat = (
+                (item.get("message") or item.get("edited_message") or {}).get("chat") or {}
+            )
+            if chat.get("id"):
+                return str(chat["id"])
+    except (httpx.HTTPError, ValueError):
+        return ""
+    return ""
+
+
 def _alertar_telegram(alvo_id: str, tipo: str, payload: dict) -> None:
-    token = os.getenv("TELEGRAM_BOT_TOKEN", "")
-    chat = os.getenv("TELEGRAM_CHAT_ID", "")
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = _chat_id()
     if not token or not chat:
         return
 
@@ -391,10 +414,15 @@ def _alertar_telegram(alvo_id: str, tipo: str, payload: dict) -> None:
 
 @app.post("/api/telegram/test")
 def telegram_teste(papel: str = Depends(sessao)) -> dict:
-    token = os.getenv("TELEGRAM_BOT_TOKEN", "")
-    chat = os.getenv("TELEGRAM_CHAT_ID", "")
-    if not token or not chat:
-        raise HTTPException(503, "TELEGRAM_BOT_TOKEN ou TELEGRAM_CHAT_ID ausente no .env.")
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat = _chat_id()
+    if not token:
+        raise HTTPException(503, "TELEGRAM_BOT_TOKEN ausente no .env.")
+    if not chat:
+        raise HTTPException(
+            503,
+            "Nenhum chat encontrado. Abra o bot no Telegram e mande /start, depois teste de novo.",
+        )
 
     resposta = httpx.post(
         f"https://api.telegram.org/bot{token}/sendMessage",
