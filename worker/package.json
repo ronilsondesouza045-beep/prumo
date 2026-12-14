@@ -1,0 +1,11 @@
+{
+  "name": "prumo-auth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Worker de login GitHub do painel PRUMO",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  }
+}

@@ -1,0 +1,19 @@
+# segredos
+server/.env
+bridge/.env
+
+# dados locais
+server/data/
+bridge/auth/
+_site/
+
+# dependências
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# sistema
+.DS_Store
+Thumbs.db
+*.log

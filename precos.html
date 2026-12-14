@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planos e prazos — PRUMO</title>
+<meta name="description" content="Escopo fechado, preço fechado. Dossiê, monitor de presença e casos complexos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 20 32" aria-hidden="true" fill="none">
+        <circle cx="10" cy="3" r="2.2" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10 5.4V23.6" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10 23.6 13.2 27.8 10 32 6.8 27.8Z" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">PRUMO<span class="brand__sub">OSINT · BR</span></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html#servicos">Serviços</a>
+      <a href="index.html#metodo">Método</a>
+      <a href="index.html#cobertura">Cobertura</a>
+      <a href="precos.html">Planos</a>
+      <a href="index.html#contato">Contato</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm" href="login.html">Entrar</a>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="kicker">Tabela de escopo</span>
+      <h1>O que está incluso, o que é cobrado à parte, e o que simplesmente não fazemos.</h1>
+      <p class="lead">Preço e prazo são definidos na abertura. Sem hora extra, sem surpresa no fechamento.</p>
+    </div>
+  </section>
+
+  <section class="section section--flush">
+    <div class="wrap">
+      <div class="plans">
+        <article class="plan">
+          <div class="plan__head"><h3>Dossiê</h3><span class="plan__tag">Avulso</span></div>
+          <div class="plan__price">R$ 1.200<small>/ alvo</small></div>
+          <p class="plan__desc">Identidade digital de uma pessoa a partir de qualquer identificador inicial.</p>
+          <ul>
+            <li>Username, e-mail, telefone e nome cruzados</li>
+            <li>Até 3 gerações de pivô</li>
+            <li>Mapa de perfis com grau de confiança</li>
+            <li>Laudo PDF com hash por evidência</li>
+            <li>72h úteis após confirmação</li>
+            <li>1 rodada de perguntas por escrito</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="index.html#contato">Abrir caso</a>
+        </article>
+
+        <article class="plan plan--dark">
+          <div class="plan__head"><h3>Monitor</h3><span class="plan__tag">Mensal</span></div>
+          <div class="plan__price">R$ 690<small>/ mês</small></div>
+          <p class="plan__desc">Presença contínua com alerta no Telegram. Sem contrato de fidelidade.</p>
+          <ul>
+            <li>Até 5 alvos por conta</li>
+            <li>Status WhatsApp a cada 30s</li>
+            <li>Story e post capturados antes de apagar</li>
+            <li>Alerta no Telegram, 24 horas</li>
+            <li>Resumo semanal em PDF</li>
+            <li>Cancelamento a qualquer ciclo</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="index.html#contato">Assinar</a>
+        </article>
+
+        <article class="plan">
+          <div class="plan__head"><h3>Caso</h3><span class="plan__tag">Sob consulta</span></div>
+          <div class="plan__price" style="font-size:30px">A partir de R$ 6.000</div>
+          <p class="plan__desc">Rede inteira, múltiplos alvos, perícia de mídia e apoio a advogado.</p>
+          <ul>
+            <li>Escopo definido em reunião de 40 min</li>
+            <li>2 a 4 analistas dedicados</li>
+            <li>Perícia de imagem e áudio</li>
+            <li>Parecer técnico para processo</li>
+            <li>Acompanhamento até a entrega</li>
+            <li>Sigilo reforçado por NDA</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="index.html#contato">Falar</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Comparativo</span>
+        <h2>Escopo por linha.</h2>
+        <p class="small">O que muda entre os três formatos. Fora desta tabela, é aditivo — sempre por escrito, antes da execução.</p>
+      </div>
+
+      <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <thead>
+          <tr>
+            <th style="text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-40);padding:12px;border-bottom:1px solid var(--ink);font-weight:500">Item</th>
+            <th style="text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-40);padding:12px;border-bottom:1px solid var(--ink);font-weight:500">Dossiê</th>
+            <th style="text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-40);padding:12px;border-bottom:1px solid var(--ink);font-weight:500">Monitor</th>
+            <th style="text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-40);padding:12px;border-bottom:1px solid var(--ink);font-weight:500">Caso</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td style="padding:12px;border-bottom:1px solid var(--line-soft)">Alvos</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">1</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">até 5</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">ilimitado</td></tr>
+          <tr><td style="padding:12px;border-bottom:1px solid var(--line-soft)">Prazo</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">72h</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">contínuo</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">negociado</td></tr>
+          <tr><td style="padding:12px;border-bottom:1px solid var(--line-soft)">Laudo PDF</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">sim</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">semanal</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">sim</td></tr>
+          <tr><td style="padding:12px;border-bottom:1px solid var(--line-soft)">Monitor WhatsApp</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">—</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">sim</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">sim</td></tr>
+          <tr><td style="padding:12px;border-bottom:1px solid var(--line-soft)">Instagram API</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">sim</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">sim</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">sim</td></tr>
+          <tr><td style="padding:12px;border-bottom:1px solid var(--line-soft)">EXIF / imagem</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">à parte</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">—</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">incluso</td></tr>
+          <tr><td style="padding:12px;border-bottom:1px solid var(--line-soft)">Perícia de mídia</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">—</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">—</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">incluso</td></tr>
+          <tr><td style="padding:12px;border-bottom:1px solid var(--line-soft)">NDA</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">padrão</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">padrão</td><td style="padding:12px;border-bottom:1px solid var(--line-soft)">reforçado</td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin-top:22px">Aditivo de alvo extra: R$ 400 por alvo no dossiê. Monitor adicional: R$ 90 por alvo/mês. Urgência em 24h: +40%.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Pagamento</span>
+        <h2>Como funciona o dinheiro.</h2>
+        <p class="small">Sem boleto surpresa, sem retenção de entrega.</p>
+      </div>
+      <div class="cover">
+        <div class="cover__col">
+          <h3>Regra</h3>
+          <ul>
+            <li><i>01</i><span>50% na abertura do caso, via PIX ou transferência.</span></li>
+            <li><i>02</i><span>50% na entrega do laudo, antes do download final.</span></li>
+            <li><i>03</i><span>Monitor é cobrado no dia 5 de cada mês.</span></li>
+            <li><i>04</i><span>Sem resultado verificável, devolvemos a segunda metade.</span></li>
+          </ul>
+        </div>
+        <div class="cover__col">
+          <h3>Nota fiscal e contrato</h3>
+          <ul>
+            <li><i>+</i><span>Nota fiscal de serviço emitida em todos os casos.</span></li>
+            <li><i>+</i><span>Contrato de escopo assinado antes da coleta.</span></li>
+            <li><i>+</i><span>Cláusula de sigilo e de não divulgação do cliente.</span></li>
+            <li><i>+</i><span>Dados do caso apagados 12 meses após a entrega.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap cta__in">
+      <div>
+        <span class="kicker" style="color:rgba(246,239,226,.6)">Abrir caso</span>
+        <h2>Três linhas bastam para começar.</h2>
+        <p class="lead">Quem é o alvo, o que você precisa saber, e até quando.</p>
+      </div>
+      <a class="btn btn--ghost" href="mailto:contato@prumo.exemplo?subject=Abertura%20de%20caso">contato@prumo.exemplo</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__bottom">
+      <span>PRUMO Inteligência de Fontes Abertas · CNPJ 00.000.000/0001-00 · São Paulo, SP</span>
+      <span>© 2026 · <a href="politica.html">Privacidade e termos</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

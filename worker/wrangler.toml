@@ -1,0 +1,8 @@
+name = "prumo-auth"
+main = "oauth.js"
+compatibility_date = "2025-01-01"
+
+# segredos vão por `wrangler secret put`, nunca neste arquivo:
+#   GITHUB_CLIENT_ID
+#   GITHUB_CLIENT_SECRET
+#   ORIGEM_PERMITIDA

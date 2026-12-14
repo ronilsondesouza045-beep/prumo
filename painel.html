@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel — PRUMO</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/painel.css">
+</head>
+<body>
+
+<div class="p-app">
+
+  <aside class="p-side">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 20 32" aria-hidden="true" fill="none" style="width:18px;height:30px">
+        <circle cx="10" cy="3" r="2.2" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10 5.4V23.6" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10 23.6 13.2 27.8 10 32 6.8 27.8Z" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">PRUMO<span class="brand__sub">PAINEL</span></span>
+    </a>
+
+    <nav class="p-nav">
+      <a href="#alvos" class="on" data-view="alvos">Alvos <b id="navAlvos">0</b></a>
+      <a href="#eventos" data-view="eventos">Eventos <b id="navEventos">0</b></a>
+      <a href="#laudos" data-view="laudos">Laudos <b id="navLaudos">0</b></a>
+      <a href="#config" data-view="config">Configuração</a>
+    </nav>
+
+    <div class="p-side__foot">
+      <div><span id="sideApi">API · verificando</span></div>
+      <div>v1.0 · 2026</div>
+      <div><a href="index.html" style="text-decoration:underline">sair do painel</a></div>
+    </div>
+  </aside>
+
+  <div class="p-main">
+    <header class="p-top">
+      <h1 id="viewTitle">Alvos monitorados</h1>
+      <div class="p-status">
+        <span class="dot" id="apiDot"></span>
+        <span id="apiText">conectando</span>
+      </div>
+      <div class="p-user">
+        <img id="userAvatar" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Crect width='26' height='26' fill='%23222'/%3E%3C/svg%3E">
+        <span id="userName">—</span>
+      </div>
+    </header>
+
+    <div class="p-body">
+
+      <div class="p-note p-hidden" id="demoBanner">Ambiente de demonstração. Nenhum dado é gravado — suba a API e recarregue para operar de verdade.</div>
+
+      <!-- ALVOS -->
+      <section id="view-alvos">
+        <div class="p-grid" style="margin-bottom:24px">
+          <div class="p-stat"><span>Alvos ativos</span><b id="stAlvos">0</b><i>limite do plano: 5</i></div>
+          <div class="p-stat"><span>Eventos 24h</span><b id="stEventos">0</b><i>presença e perfil</i></div>
+          <div class="p-stat"><span>Laudos</span><b id="stLaudos">0</b><i>PDF com hash</i></div>
+          <div class="p-stat"><span>Último sinal</span><b id="stSinal" style="font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:1.4">—</b><i id="stSinalHora">sem leitura</i></div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-card__head">
+            <h2>Novo alvo</h2>
+            <div class="right"><span class="p-badge">entra na fila da ponte</span></div>
+          </div>
+          <div class="p-card__body">
+            <form class="p-form" id="formAlvo">
+              <div class="p-field">
+                <label for="tipoAlvo">Tipo</label>
+                <select class="p-input" id="tipoAlvo">
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="email">E-mail</option>
+                  <option value="username">Username</option>
+                </select>
+              </div>
+              <div class="p-field">
+                <label for="valorAlvo">Identificador</label>
+                <input class="p-input" id="valorAlvo" placeholder="+5511999998888 · @perfil · nome@dominio.com" required>
+              </div>
+              <div class="p-field">
+                <label for="rotuloAlvo">Rótulo do caso</label>
+                <input class="p-input" id="rotuloAlvo" placeholder="Caso 042 — sócio">
+              </div>
+              <button class="p-btn p-btn--rust" type="submit" id="btnAlvo">Adicionar</button>
+            </form>
+            <div class="p-note p-hidden" id="msgAlvo" style="margin-top:14px"></div>
+          </div>
+        </div>
+
+        <div class="p-card" style="margin-top:24px">
+          <div class="p-card__head">
+            <h2>Watchlist</h2>
+            <div class="right">
+              <button class="p-btn p-btn--ghost" id="btnAtualizar">Atualizar</button>
+            </div>
+          </div>
+          <div class="p-card__body" style="padding:0">
+            <table class="p-table">
+              <thead>
+                <tr><th style="padding-left:18px">Alvo</th><th>Tipo</th><th>Rótulo</th><th>Adicionado</th><th></th></tr>
+              </thead>
+              <tbody id="tbodyAlvos">
+                <tr><td colspan="5" class="p-empty">Nenhum alvo cadastrado.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVENTOS -->
+      <section id="view-eventos" class="p-hidden">
+        <div class="p-card">
+          <div class="p-card__head">
+            <h2>Fluxo de eventos</h2>
+            <div class="right">
+              <span class="p-badge p-badge--live" id="liveBadge">ao vivo</span>
+              <button class="p-btn p-btn--ghost" id="btnLimparLog">Limpar tela</button>
+            </div>
+          </div>
+          <div class="p-card__body" style="padding:0">
+            <div class="p-log">
+              <ol id="logEventos">
+                <li class="p-empty" style="grid-template-columns:1fr;text-align:center">Aguardando a ponte do WhatsApp e a API.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+        <div class="p-note" style="margin-top:18px">
+          Presença de WhatsApp só aparece quando a privacidade do alvo permite. Status oculto é registrado como <b>sem sinal</b> — nunca como inatividade.
+        </div>
+      </section>
+
+      <!-- LAUDOS -->
+      <section id="view-laudos" class="p-hidden">
+        <div class="p-split">
+          <div class="p-card">
+            <div class="p-card__head"><h2>Laudos emitidos</h2></div>
+            <div class="p-card__body" style="padding:0">
+              <table class="p-table">
+                <thead><tr><th style="padding-left:18px">Título</th><th>Alvo</th><th>Emitido</th><th></th></tr></thead>
+                <tbody id="tbodyLaudos">
+                  <tr><td colspan="4" class="p-empty">Nenhum laudo emitido.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card__head"><h2>Gerar laudo</h2></div>
+            <div class="p-card__body">
+              <form id="formLaudo" style="display:grid;gap:12px">
+                <div class="p-field">
+                  <label for="laudoAlvo">Alvo</label>
+                  <select class="p-input" id="laudoAlvo"></select>
+                </div>
+                <div class="p-field">
+                  <label for="laudoTitulo">Título do documento</label>
+                  <input class="p-input" id="laudoTitulo" value="Dossiê de identidade digital">
+                </div>
+                <button class="p-btn p-btn--rust" type="submit" id="btnLaudo">Emitir</button>
+                <div class="p-note p-hidden" id="msgLaudo"></div>
+              </form>
+              <p class="small" style="color:rgba(230,225,211,.35);margin:16px 0 0;font-size:11px">
+                Cada evento entra no documento com hash SHA-256, fonte e hora UTC. Sem isso, o laudo não é emitido.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONFIG -->
+      <section id="view-config" class="p-hidden">
+        <div class="p-split">
+          <div class="p-card">
+            <div class="p-card__head"><h2>Conexões</h2></div>
+            <div class="p-card__body" style="display:grid;gap:16px">
+              <div class="p-field">
+                <label>Endereço da API</label>
+                <input class="p-input" id="cfgApi" placeholder="https://api.seudominio.com">
+              </div>
+              <div style="display:flex;gap:10px">
+                <button class="p-btn" id="btnSalvarApi">Salvar e testar</button>
+                <button class="p-btn p-btn--ghost" id="btnTesteTelegram">Testar Telegram</button>
+              </div>
+              <div class="p-note p-hidden" id="cfgOut"></div>
+
+              <div style="border-top:1px solid rgba(230,225,211,.1);padding-top:16px">
+                <dl class="p-kv">
+                  <dt>Instagram</dt><dd>Business Discovery · token no servidor</dd>
+                  <dt>WhatsApp</dt><dd>Baileys · sessão pareada por QR</dd>
+                  <dt>Telegram</dt><dd>Bot do cliente · alerta por evento</dd>
+                  <dt>Evidência</dt><dd>SHA-256 no instante da captura</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-card">
+            <div class="p-card__head"><h2>Subir a ponte do WhatsApp</h2></div>
+            <div class="p-card__body">
+              <div class="code" style="font-size:11.5px;padding:16px">
+<span class="c"># uma vez, na máquina da operação</span>
+cd bridge
+npm install
+npm start
+
+<span class="c"># pareia com o número burner</span>
+<span class="c"># QR aparece no terminal</span>
+              </div>
+              <p class="small" style="color:rgba(230,225,211,.4);font-size:11.5px;margin:16px 0 0">
+                A ponte lê a watchlist da API, assina presença de cada número e devolve evento assinado. Um número observa vários alvos; um alvo exige apenas um número.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/ig.js"></script>
+<script src="assets/js/wa.js"></script>
+<script src="assets/js/painel.js"></script>
+</body>
+</html>

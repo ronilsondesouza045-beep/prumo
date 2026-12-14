@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRUMO — Inteligência de fontes abertas</title>
+<meta name="description" content="Dossiês de identidade digital, monitoramento de presença em WhatsApp e leitura de perfil público no Instagram. Fonte, hash e hora em cada linha.">
+<meta property="og:title" content="PRUMO — Inteligência de fontes abertas">
+<meta property="og:description" content="O que está público já conta a história. A gente lê na ordem certa.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 32'%3E%3Ccircle cx='10' cy='3' r='2.2' fill='none' stroke='%2314140f' stroke-width='1.4'/%3E%3Cpath d='M10 5.4V23.6' stroke='%2314140f' stroke-width='1.4'/%3E%3Cpath d='M10 23.6l3.2 4.2L10 32l-3.2-4.2z' fill='%238a3520'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="index.html" aria-label="PRUMO — início">
+      <svg viewBox="0 0 20 32" aria-hidden="true" fill="none">
+        <circle cx="10" cy="3" r="2.2" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10 5.4V23.6" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10 23.6 13.2 27.8 10 32 6.8 27.8Z" fill="currentColor"/>
+      </svg>
+      <span class="brand__name">PRUMO<span class="brand__sub">OSINT · BR</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#servicos">Serviços</a>
+      <a href="#metodo">Método</a>
+      <a href="#cobertura">Cobertura</a>
+      <a href="precos.html">Planos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm" href="login.html">Entrar</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="hero__photo">
+      <img src="https://images.unsplash.com/photo-1571366657764-16ca342d3284?auto=format&fit=crop&w=1900&q=80" alt="" fetchpriority="high">
+    </div>
+    <div class="wrap hero__in">
+      <span class="kicker">Inteligência de fontes abertas — desde 2021</span>
+      <h1>A informação está na rua. Falta <em>método</em> para ler.</h1>
+      <p class="lead">Dossiê de identidade digital, monitoramento de presença e prova organizada. Cada linha do relatório tem fonte, hash e hora. Nada de captura de tela solta.</p>
+      <div class="hero__actions">
+        <a class="btn btn--ink" href="precos.html">Abrir um caso</a>
+        <a class="btn btn--ghost" href="#metodo">Ver o método</a>
+      </div>
+      <div class="hero__meta">
+        <div><b class="tnum">1.842</b><span>Casos concluídos</span></div>
+        <div><b class="tnum">6.000+</b><span>Fontes indexadas</span></div>
+        <div><b class="tnum">72h</b><span>Prazo médio do dossiê</span></div>
+        <div><b class="tnum">0</b><span>Laudos contestados</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">01 / Serviços</span>
+        <h2>Quatro entregas. Todas com laudo.</h2>
+        <p class="small">Preço fechado na abertura do caso. Não trabalhamos por hora nem por tentativa — o escopo é definido antes da primeira consulta.</p>
+      </div>
+
+      <div class="rows">
+        <article class="row reveal">
+          <span class="row__n">01</span>
+          <div>
+            <h3>Dossiê de identidade digital</h3>
+            <p>Nome, username, e-mail, telefone e perfis ligados ao mesmo nó. Matriz de confiança por fonte — o que é certo, o que é provável, o que é homônimo.</p>
+          </div>
+          <span class="row__meta">72h<br>1 alvo · 3 gerações</span>
+          <span class="row__price">R$ 1.200<small>avulso</small></span>
+        </article>
+
+        <article class="row reveal">
+          <span class="row__n">02</span>
+          <div>
+            <h3>Monitor de presença</h3>
+            <p>Status online/offline de número no WhatsApp quando a privacidade permite, story e post capturados antes de apagar, alerta no Telegram em tempo real.</p>
+          </div>
+          <span class="row__meta">contínuo<br>até 5 alvos</span>
+          <span class="row__price">R$ 690<small>por mês</small></span>
+        </article>
+
+        <article class="row reveal">
+          <span class="row__n">03</span>
+          <div>
+            <h3>Análise de imagem</h3>
+            <p>EXIF, geolocalização visual, busca reversa em quatro mecanismos e linha do tempo do arquivo. Onde a foto foi feita e por onde ela passou.</p>
+          </div>
+          <span class="row__meta">48h<br>por imagem</span>
+          <span class="row__price">R$ 450<small>avulso</small></span>
+        </article>
+
+        <article class="row reveal">
+          <span class="row__n">04</span>
+          <div>
+            <h3>Contra-OSINT</h3>
+            <p>O que o seu nome entrega hoje, ordenado por risco, e o plano de fechamento. Para quem vai contratar, casar, viajar ou entrar em sociedade.</p>
+          </div>
+          <span class="row__meta">5 dias<br>1 pessoa</span>
+          <span class="row__price">R$ 2.400<small>avulso</small></span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="metodo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">02 / Método</span>
+        <h2>O relatório vale pelo que ele aguenta.</h2>
+        <p class="small">Ferramenta é 20% do trabalho. O resto é escopo, pivô e cadeia de custódia.</p>
+      </div>
+
+      <div class="method reveal">
+        <figure class="method__photo">
+          <img src="https://images.unsplash.com/photo-1583521214690-73421a1829a9?auto=format&fit=crop&w=1200&q=80" alt="Pastas e documentos empilhados em arquivo" loading="lazy">
+          <figcaption>Arquivo PRUMO · pasta 04-B · 2026</figcaption>
+        </figure>
+        <div class="steps">
+          <div class="step">
+            <span class="step__n">01</span>
+            <div>
+              <h4>Escopo</h4>
+              <p>A pergunta é traduzida em algo verificável. O que não pode ser respondido com fonte aberta é dito na primeira reunião — antes de cobrar.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step__n">02</span>
+            <div>
+              <h4>Coleta</h4>
+              <p>API oficial, índice público e base aberta. Nada de dado vazado como produto. Quando a fonte é frágil, isso aparece no relatório.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step__n">03</span>
+            <div>
+              <h4>Pivô</h4>
+              <p>Um identificador puxa o próximo: nome, username, e-mail, telefone, conta. Cada salto com fonte, data e grau de confiança.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step__n">04</span>
+            <div>
+              <h4>Laudo</h4>
+              <p>Hash SHA-256 por evidência, timestamp em UTC, anexo e assinatura. O documento se sustenta sem precisar de explicação oral.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cobertura">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">03 / Cobertura</span>
+        <h2>O que a fonte aberta alcança — e onde ela para.</h2>
+        <p class="small">Quem promete tudo entrega golpe. Esta é a fronteira técnica, escrita antes do contrato.</p>
+      </div>
+
+      <div class="cover reveal">
+        <div class="cover__col">
+          <h3>Entra no laudo</h3>
+          <ul>
+            <li><i>+</i><span>Presença de número no WhatsApp — online, offline e último visto, quando a privacidade do alvo permite</span></li>
+            <li><i>+</i><span>Perfil público do Instagram via Business Discovery, API oficial da Meta</span></li>
+            <li><i>+</i><span>Nome, foto e recado públicos vinculados a um número</span></li>
+            <li><i>+</i><span>Vínculo entre e-mail e contas indexadas em mais de 6 mil sites</span></li>
+            <li><i>+</i><span>Localização por EXIF e leitura visual de paisagem</span></li>
+            <li><i>+</i><span>Rede de seguidores, histórico de posts e mudanças de perfil</span></li>
+            <li><i>+</i><span>Linha do tempo consolidada com hash de cada evidência</span></li>
+          </ul>
+        </div>
+        <div class="cover__col cover__col--no">
+          <h3>Fica fora — por limite técnico</h3>
+          <ul>
+            <li><i>−</i><span>Ler conversa de terceiro. Criptografia ponta a ponta, chave só no aparelho.</span></li>
+            <li><i>−</i><span>Entrar em conta alheia. Sem senha, sem sessão, sem token do dono.</span></li>
+            <li><i>−</i><span>Instalar programa no celular de outra pessoa.</span></li>
+            <li><i>−</i><span>Rastrear número por operadora em tempo real. Isso é ordem judicial.</span></li>
+            <li><i>−</i><span>Quebrar senha ou código de verificação.</span></li>
+            <li><i>−</i><span>Print sem origem. Sem URL e hash, não entra no documento.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <figure class="band">
+    <img src="https://images.unsplash.com/photo-1496368077930-c1e31b4e5b44?auto=format&fit=crop&w=1900&q=80" alt="Câmeras de segurança instaladas em parede externa" loading="lazy">
+    <p class="band__quote">Toda câmera é uma fonte. O que muda é quem sabe ler o quadro.</p>
+    <figcaption>Fonte aberta · equipamento público · registro de campo</figcaption>
+  </figure>
+
+  <section class="section section--dark" id="instagram">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">04 / Instagram</span>
+        <h2>Leitura de perfil público por API oficial.</h2>
+        <p class="small">Business Discovery é o único caminho legítimo para ler conta de terceiro. Devolve o que a própria Meta expõe.</p>
+      </div>
+
+      <div class="api">
+        <div>
+          <p class="lead">O token fica no servidor. O navegador recebe o dado já normalizado — e nunca a credencial. É o que separa um painel de um vazamento.</p>
+          <p class="small" style="margin-top:22px">Retorna: nome, bio, seguidores, contagem de posts, site, foto de perfil e os últimos 12 posts com legenda, permalink, data, curtidas e comentários. Conta privada devolve apenas o que é público.</p>
+          <ul class="small" style="display:grid;gap:8px;margin-top:24px">
+            <li>— Requer conta comercial ou de criador vinculada a um app Meta.</li>
+            <li>— Limite de consultas por hora imposto pela própria API.</li>
+            <li>— Perfil privado não abre. Não existe atalho legítimo.</li>
+          </ul>
+        </div>
+        <div class="code"><span class="c">// servidor · ig.py</span>
+GET <span class="k">graph.facebook.com/v21.0/{ig_id}</span>
+  ?fields=<span class="s">business_discovery.username(</span>
+      <span class="s">{alvo}</span>
+    <span class="s">){id,username,name,biography,</span>
+      <span class="s">followers_count,media_count,</span>
+      <span class="s">profile_picture_url,</span>
+      <span class="s">media.limit(12){caption,permalink,</span>
+      <span class="s">timestamp,like_count}}</span>
+  &amp;access_token=<span class="s">{server}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="planos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">05 / Planos</span>
+        <h2>Escopo fechado. Preço fechado.</h2>
+        <p class="small">50% na abertura, 50% na entrega. Monitor é mensal e pode ser encerrado a qualquer ciclo.</p>
+      </div>
+
+      <div class="plans reveal">
+        <article class="plan">
+          <div class="plan__head"><h3>Avulso</h3></div>
+          <div class="plan__price">R$ 1.200<small>/ caso</small></div>
+          <p class="plan__desc">Um alvo, um dossiê, uma entrega. Para decisão pontual.</p>
+          <ul>
+            <li>Dossiê de identidade completo</li>
+            <li>Até 3 gerações de pivô</li>
+            <li>Laudo em PDF assinado</li>
+            <li>72h úteis</li>
+            <li>Uma rodada de dúvidas</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#contato">Abrir caso</a>
+        </article>
+
+        <article class="plan plan--dark">
+          <div class="plan__head"><h3>Monitor</h3><span class="plan__tag">Mais usado</span></div>
+          <div class="plan__price">R$ 690<small>/ mês</small></div>
+          <p class="plan__desc">Presença contínua e alerta no Telegram. Para quem precisa saber na hora.</p>
+          <ul>
+            <li>Até 5 alvos simultâneos</li>
+            <li>Presença WhatsApp em tempo real</li>
+            <li>Story e post antes de apagar</li>
+            <li>Alerta no Telegram 24/7</li>
+            <li>Relatório semanal consolidado</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#contato">Assinar</a>
+        </article>
+
+        <article class="plan">
+          <div class="plan__head"><h3>Caso</h3></div>
+          <div class="plan__price" style="font-size:32px">Sob consulta</div>
+          <p class="plan__desc">Rede inteira, múltiplos alvos, perícia de imagem e apoio a processo.</p>
+          <ul>
+            <li>Escopo aberto por reunião</li>
+            <li>Equipe de 2 a 4 analistas</li>
+            <li>Perícia de imagem e áudio</li>
+            <li>Parecer para advogado</li>
+            <li>Prazo negociado</li>
+          </ul>
+          <a class="btn btn--ghost btn--block" href="#contato">Falar</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="perguntas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">06 / Perguntas</span>
+        <h2>O que todo cliente pergunta.</h2>
+        <p class="small">Resposta direta, sem rodeio comercial.</p>
+      </div>
+
+      <div class="faq reveal">
+        <details>
+          <summary>Dá para ler as mensagens de alguém?</summary>
+          <p>Não. WhatsApp usa criptografia ponta a ponta e a chave fica no aparelho do dono. Ninguém lê o conteúdo sem ter o aparelho ou a sessão pareada. Quem promete isso vende golpe, ou vende malware — e malware não é o nosso produto.</p>
+        </details>
+        <details>
+          <summary>Vocês usam dados vazados?</summary>
+          <p>Não como produto. Se um e-mail aparece em base pública indexada, isso é citado com a fonte e o ano. A diferença entre um dossiê e um crime é exatamente essa: procedência.</p>
+        </details>
+        <details>
+          <summary>O laudo serve para processo?</summary>
+          <p>Serve como prova de parte, com cadeia de custódia preservada. Não substitui perícia judicial nem laudo de instituto oficial. Advogado usa como peça inicial e pede a perícia depois.</p>
+        </details>
+        <details>
+          <summary>Como vocês monitoram presença no WhatsApp?</summary>
+          <p>Por um número próprio pareado na API Web, consultando a privacidade do alvo. Se ele esconde o status, o monitor reporta "sem sinal" — não inventa atividade. É por isso que a assinatura não promete 100%.</p>
+        </details>
+        <details>
+          <summary>E se o alvo for privado no Instagram?</summary>
+          <p>O que é público continua visível: foto, nome, bio, contagem. Post, story e seguidores não. A API oficial não abre conta privada, e não existe caminho legítimo para isso.</p>
+        </details>
+        <details>
+          <summary>Quanto tempo demora?</summary>
+          <p>Dossiê padrão: 72h úteis. Análise de imagem: 48h. Contra-OSINT: 5 dias. Monitor começa a reportar em até 2h após o pareamento do número.</p>
+        </details>
+        <details>
+          <summary>Vocês atendem fora do Brasil?</summary>
+          <p>Sim, com limite de base. Alguns índices são fortes só no Brasil, outros só na Europa. O escopo diz o que está coberto antes de fechar.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contato">
+    <div class="wrap cta__in">
+      <div>
+        <span class="kicker" style="color:rgba(246,239,226,.6)">07 / Contato</span>
+        <h2>Descreva o caso em três linhas.</h2>
+        <p class="lead">Respondemos com o que é possível e o que não é — antes de cobrar qualquer coisa.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn--ghost" href="mailto:contato@prumo.exemplo?subject=Abertura%20de%20caso">contato@prumo.exemplo</a>
+        <a class="btn btn--ghost" href="precos.html">Ver planos</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 20 32" aria-hidden="true" fill="none">
+            <circle cx="10" cy="3" r="2.2" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M10 5.4V23.6" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M10 23.6 13.2 27.8 10 32 6.8 27.8Z" fill="currentColor"/>
+          </svg>
+          <span class="brand__name">PRUMO<span class="brand__sub">OSINT · BR</span></span>
+        </a>
+        <p class="small" style="margin-top:18px;max-width:34ch">Inteligência de fontes abertas. Dossiê, monitoramento e laudo com cadeia de custódia.</p>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Dossiê de identidade</a></li>
+          <li><a href="#servicos">Monitor de presença</a></li>
+          <li><a href="#servicos">Análise de imagem</a></li>
+          <li><a href="#servicos">Contra-OSINT</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#cobertura">Cobertura</a></li>
+          <li><a href="precos.html">Planos</a></li>
+          <li><a href="login.html">Área do cliente</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="politica.html">Privacidade e termos</a></li>
+          <li><a href="politica.html#lgpd">LGPD</a></li>
+          <li><a href="politica.html#vedacoes">O que não fazemos</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>PRUMO Inteligência de Fontes Abertas · CNPJ 00.000.000/0001-00 · São Paulo, SP</span>
+      <span>© 2026 · Este site não realiza interceptação de comunicações</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
