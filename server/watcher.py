@@ -109,8 +109,18 @@ class Vigia(threading.Thread):
 
         mudancas = {}
         for campo in CAMPOS:
-            if anterior.get(campo) != estado.get(campo):
-                mudancas[campo] = {"antes": anterior.get(campo), "depois": estado.get(campo)}
+            antes = anterior.get(campo)
+            depois = estado.get(campo)
+            if antes == depois:
+                continue
+
+            # contagem pública oscila alguns segundos por cache da CDN;
+            # variação abaixo de 0,5% é ruído, não notícia
+            if campo == "followers_count" and isinstance(antes, int) and isinstance(depois, int):
+                if abs(depois - antes) / max(antes, 1) < 0.005:
+                    continue
+
+            mudancas[campo] = {"antes": antes, "depois": depois}
 
         self._estados[alvo["id"]] = estado
 

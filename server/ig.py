@@ -170,6 +170,7 @@ def _anonimo(alvo: str) -> dict:
 
     leitor = instaloader.Instaloader(
         quiet=True,
+        request_timeout=25,
         download_pictures=False,
         download_videos=False,
         download_video_thumbnails=False,
