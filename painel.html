@@ -29,6 +29,8 @@
       <a href="#alvos" class="on" data-view="alvos">Alvos <b id="navAlvos">0</b></a>
       <a href="#eventos" data-view="eventos">Eventos <b id="navEventos">0</b></a>
       <a href="#laudos" data-view="laudos">Laudos <b id="navLaudos">0</b></a>
+      <a href="#pivo" data-view="pivo">Pivô</a>
+      <a href="#imagem" data-view="imagem">Imagem</a>
       <a href="#config" data-view="config">Configuração</a>
     </nav>
 
@@ -59,7 +61,7 @@
       <!-- ALVOS -->
       <section id="view-alvos">
         <div class="p-grid" style="margin-bottom:24px">
-          <div class="p-stat"><span>Alvos ativos</span><b id="stAlvos">0</b><i>limite do plano: 5</i></div>
+          <div class="p-stat"><span>Alvos ativos</span><b id="stAlvos">0</b><i>limite do plano: <span id="stLimite">5</span></i></div>
           <div class="p-stat"><span>Eventos 24h</span><b id="stEventos">0</b><i>presença e perfil</i></div>
           <div class="p-stat"><span>Laudos</span><b id="stLaudos">0</b><i>PDF com hash</i></div>
           <div class="p-stat"><span>Último sinal</span><b id="stSinal" style="font-family:'IBM Plex Mono',monospace;font-size:15px;line-height:1.4">—</b><i id="stSinalHora">sem leitura</i></div>
@@ -135,6 +137,68 @@
         </div>
         <div class="p-note" style="margin-top:18px">
           Presença de WhatsApp só aparece quando a privacidade do alvo permite. Status oculto é registrado como <b>sem sinal</b> — nunca como inatividade.
+        </div>
+      </section>
+
+      <!-- PIVÔ -->
+      <section id="view-pivo" class="p-hidden">
+        <div class="p-card">
+          <div class="p-card__head">
+            <h2>Pivô de identidade</h2>
+            <div class="right"><span class="p-badge">fonte aberta · HTTP</span></div>
+          </div>
+          <div class="p-card__body">
+            <form class="p-form" id="formPivo" style="grid-template-columns:160px 1fr auto">
+              <div class="p-field">
+                <label for="pivoTipo">Entrada</label>
+                <select class="p-input" id="pivoTipo">
+                  <option value="username">Username</option>
+                  <option value="email">E-mail</option>
+                  <option value="telefone">Telefone</option>
+                </select>
+              </div>
+              <div class="p-field">
+                <label for="pivoValor">Valor</label>
+                <input class="p-input" id="pivoValor" placeholder="@perfil · nome@dominio.com · +5511999998888" required>
+              </div>
+              <button class="p-btn p-btn--rust" type="submit" id="btnPivo">Consultar</button>
+            </form>
+            <div class="p-note p-hidden" id="msgPivo" style="margin-top:14px"></div>
+            <div id="resPivo" style="margin-top:18px"></div>
+          </div>
+        </div>
+        <div class="p-note" style="margin-top:18px">
+          Indeterminado não é ausência. Site que exige login, bloqueia robô ou limita acesso entra como
+          <b>sem resposta</b> — e o laudo diz isso na linha.
+        </div>
+      </section>
+
+      <!-- IMAGEM -->
+      <section id="view-imagem" class="p-hidden">
+        <div class="p-split">
+          <div class="p-card">
+            <div class="p-card__head"><h2>Análise de imagem</h2></div>
+            <div class="p-card__body">
+              <form id="formImagem" style="display:grid;gap:14px">
+                <div class="p-field">
+                  <label for="imgUrl">URL da imagem</label>
+                  <input class="p-input" id="imgUrl" placeholder="https://…/foto.jpg">
+                </div>
+                <div class="p-field">
+                  <label for="imgArquivo">ou arquivo local</label>
+                  <input class="p-input" id="imgArquivo" type="file" accept="image/*" style="padding:7px 10px;height:auto">
+                </div>
+                <button class="p-btn p-btn--rust" type="submit" id="btnImagem">Analisar</button>
+                <div class="p-note p-hidden" id="msgImagem"></div>
+              </form>
+            </div>
+          </div>
+          <div class="p-card">
+            <div class="p-card__head"><h2>Resultado</h2></div>
+            <div class="p-card__body" id="resImagem" style="max-height:520px;overflow:auto">
+              <div class="p-empty">Nenhuma imagem analisada.</div>
+            </div>
+          </div>
         </div>
       </section>
 

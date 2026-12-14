@@ -258,7 +258,28 @@ O worker devolve o token no fragmento (`#gh_token=…`), o painel guarda em
 
 ---
 
-## 8. Personalizar
+## 8. Pivô, imagem e vigia
+
+Três módulos que rodam sem token externo.
+
+**Pivô** — `POST /api/pivo` com `{"tipo":"username|email|telefone","valor":"..."}`.
+Lê 20 fontes públicas em paralelo e devolve `presente: true/false/null`, confiança
+e link. Telefone usa `phonenumbers` (formato, operadora, região, tipo de linha).
+E-mail consulta Gravatar e deriva usernames do endereço.
+
+**Imagem** — `POST /api/imagem` (multipart: `arquivo` ou `url`). Devolve EXIF,
+GPS com link de mapa, SHA-256 e quatro motores de busca reversa.
+
+**Vigia** — thread que relê cada alvo `instagram` a cada `VIGIA_MINUTOS`
+(padrão 15, mínimo 10) e grava `perfil_inicial`, `perfil_mudanca` e `novo_post`.
+Estado em `server/data/vigia.json`.
+
+Variáveis novas no `.env`: `LIMITE_ALVOS` (padrão 5), `VIGIA_MINUTOS`, `IG_SESSIONID`.
+O limite de alvos é aplicado na API — o sexto cadastro devolve 409.
+
+---
+
+## 9. Personalizar
 
 | O que | Onde |
 |---|---|
@@ -279,7 +300,7 @@ colchetes.
 
 ---
 
-## 9. Segurança
+## 10. Segurança
 
 - `PRUMO_SEGREDO`, `PONTE_SEGREDO` e o código do cliente são segredos de
   produção. Gere com `node -e "console.log(require('crypto').randomBytes(24).toString('hex'))"`.
@@ -294,7 +315,7 @@ colchetes.
 
 ---
 
-## 10. Limites do produto (declarados no site)
+## 11. Limites do produto (declarados no site)
 
 - WhatsApp: presença só quando a privacidade do alvo permite.
 - Instagram: só o que a Business Discovery devolve; conta privada não abre.

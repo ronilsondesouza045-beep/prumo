@@ -364,11 +364,138 @@
     }
   }
 
+  /* ---------- pivô ---------- */
+  function renderPivo(d) {
+    var sinais = d.sinais || [];
+    var linhas = sinais.map(function (s) {
+      var marca = s.presente === true ? 'sim' : (s.presente === false ? 'não' : '—');
+      var cor = s.presente === true ? 'ok' : (s.presente === false ? 'warn' : '');
+      var link = s.url
+        ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" style="text-decoration:underline">abrir</a>'
+        : '—';
+      return '<tr>' +
+        '<td style="padding-left:14px">' + esc(s.fonte) +
+        (s.derivado ? ' <span class="p-badge">derivado</span>' : '') + '</td>' +
+        '<td><span class="' + cor + '">' + marca + '</span></td>' +
+        '<td class="mono">' + esc(s.detalhe || '') + '</td>' +
+        '<td class="mono">' + (s.confianca ? Number(s.confianca).toFixed(2) : '—') + '</td>' +
+        '<td style="text-align:right;padding-right:14px">' + link + '</td>' +
+        '</tr>';
+    }).join('');
+
+    var r = d.resumo || {};
+    $('resPivo').innerHTML =
+      '<div class="p-note" style="margin-bottom:14px">' + esc(d.valor) + ' · ' +
+      (r.encontrados || 0) + ' presentes · ' + (r.ausentes || 0) + ' ausentes · ' +
+      (r.indeterminados || 0) + ' sem resposta</div>' +
+      '<table class="p-table"><thead><tr><th style="padding-left:14px">Fonte</th><th>Sinal</th>' +
+      '<th>Detalhe</th><th>Conf.</th><th></th></tr></thead><tbody>' +
+      (linhas || '<tr><td colspan="5" class="p-empty">Nenhum sinal.</td></tr>') +
+      '</tbody></table>' +
+      (d.nota ? '<div class="p-note" style="margin-top:14px">' + esc(d.nota) + '</div>' : '') +
+      '<div style="margin-top:14px"><button class="p-btn" id="btnSalvarPivo">Salvar como alvo</button></div>';
+
+    var salvar = $('btnSalvarPivo');
+    if (salvar) salvar.addEventListener('click', function () {
+      var mapa = { telefone: 'whatsapp', email: 'email', username: 'username' };
+      $('tipoAlvo').value = mapa[d.tipo] || 'instagram';
+      $('valorAlvo').value = d.valor;
+      document.querySelector('.p-nav a[data-view="alvos"]').click();
+      $('rotuloAlvo').focus();
+    });
+  }
+
+  async function consultarPivo(ev) {
+    ev.preventDefault();
+    var msg = $('msgPivo');
+    var tipo = $('pivoTipo').value;
+    var valor = $('pivoValor').value.trim();
+    if (!valor) return;
+
+    if (DEMO) { nota(msg, 'Pivô precisa da API. Suba o servidor e recarregue.', 'warn'); return; }
+
+    nota(msg, 'Consultando fontes abertas…', '');
+    $('resPivo').innerHTML = '<div class="p-empty">lendo fontes…</div>';
+
+    try {
+      var d = await A.http('/api/pivo', { method: 'POST', body: { tipo: tipo, valor: valor } });
+      $('msgPivo').classList.add('p-hidden');
+      renderPivo(d);
+    } catch (e) {
+      nota(msg, e.message, 'warn');
+      $('resPivo').innerHTML = '';
+    }
+  }
+
+  /* ---------- imagem ---------- */
+  function renderImagem(d) {
+    var exif = d.exif || {};
+    var campos = Object.keys(exif).map(function (k) {
+      return '<dt>' + esc(k) + '</dt><dd>' + esc(exif[k]) + '</dd>';
+    }).join('');
+
+    var buscas = (d.buscas || []).map(function (b) {
+      return '<a class="p-btn p-btn--ghost" href="' + esc(b.url) + '" target="_blank" rel="noopener" ' +
+        'style="margin:0 6px 6px 0">' + esc(b.motor) + '</a>';
+    }).join('');
+
+    var gps = d.gps
+      ? '<div class="p-note p-note--ok" style="margin:12px 0">GPS ' + d.gps.lat + ', ' + d.gps.lon +
+        ' · <a href="' + esc(d.gps.mapa) + '" target="_blank" rel="noopener" style="text-decoration:underline">abrir no mapa</a></div>'
+      : '';
+
+    $('resImagem').innerHTML =
+      '<dl class="p-kv">' +
+      '<dt>formato</dt><dd>' + esc(d.formato) + ' · ' +
+      (d.dimensoes ? d.dimensoes.largura + '×' + d.dimensoes.altura : '—') + '</dd>' +
+      '<dt>bytes</dt><dd>' + esc(d.bytes) + '</dd>' +
+      '<dt>origem</dt><dd>' + esc(d.origem) + '</dd>' +
+      '<dt>sha-256</dt><dd class="mono" style="font-size:10px;word-break:break-all">' + esc(d.hash_sha256) + '</dd>' +
+      (campos || '<dt>exif</dt><dd>—</dd>') +
+      '</dl>' + gps +
+      (d.aviso ? '<div class="p-note" style="margin:12px 0">' + esc(d.aviso) + '</div>' : '') +
+      (buscas ? '<div style="margin-top:14px">' + buscas + '</div>' : '');
+  }
+
+  async function analisarImagem(ev) {
+    ev.preventDefault();
+    var msg = $('msgImagem');
+    var arquivo = $('imgArquivo').files[0];
+    var url = $('imgUrl').value.trim();
+
+    if (DEMO) { nota(msg, 'Análise de imagem precisa da API.', 'warn'); return; }
+    if (!arquivo && !url) { nota(msg, 'Informe uma URL ou escolha um arquivo.', 'warn'); return; }
+
+    var dados = new FormData();
+    if (arquivo) dados.append('arquivo', arquivo);
+    else dados.append('url', url);
+
+    nota(msg, 'Analisando…', '');
+    $('resImagem').innerHTML = '<div class="p-empty">lendo metadados…</div>';
+
+    try {
+      var r = await fetch((A.apiBase() || '') + '/api/imagem', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + A.token() },
+        body: dados
+      });
+      var d = await r.json();
+      if (!r.ok) throw new Error(d.detail || 'Falha na análise.');
+      $('msgImagem').classList.add('p-hidden');
+      renderImagem(d);
+    } catch (e) {
+      nota(msg, e.message, 'warn');
+      $('resImagem').innerHTML = '<div class="p-empty">sem resultado.</div>';
+    }
+  }
+
   /* ---------- navegação ---------- */
   var titulos = {
     alvos: 'Alvos monitorados',
     eventos: 'Fluxo de eventos',
     laudos: 'Laudos',
+    pivo: 'Pivô de identidade',
+    imagem: 'Análise de imagem',
     config: 'Configuração'
   };
 
@@ -376,7 +503,7 @@
     a.addEventListener('click', function () {
       document.querySelectorAll('.p-nav a').forEach(function (x) { x.classList.remove('on'); });
       a.classList.add('on');
-      ['alvos', 'eventos', 'laudos', 'config'].forEach(function (v) {
+      ['alvos', 'eventos', 'laudos', 'pivo', 'imagem', 'config'].forEach(function (v) {
         $('view-' + v).classList.toggle('p-hidden', v !== a.dataset.view);
       });
       $('viewTitle').textContent = titulos[a.dataset.view];
@@ -389,8 +516,17 @@
   if (u.avatar) $('userAvatar').src = u.avatar;
   $('cfgApi').value = A.apiBase();
 
+  fetch((A.apiBase() || '') + '/api/health')
+    .then(function (r) { return r.json(); })
+    .then(function (h) {
+      if (h && h.limite_alvos) $('stLimite').textContent = h.limite_alvos;
+    })
+    .catch(function () { });
+
   $('formAlvo').addEventListener('submit', adicionarAlvo);
   $('formLaudo').addEventListener('submit', emitirLaudo);
+  $('formPivo').addEventListener('submit', consultarPivo);
+  $('formImagem').addEventListener('submit', analisarImagem);
   $('btnAtualizar').addEventListener('click', carregar);
   $('btnSalvarApi').addEventListener('click', testarApi);
   $('btnTesteTelegram').addEventListener('click', testarTelegram);

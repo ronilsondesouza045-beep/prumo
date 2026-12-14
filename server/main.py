@@ -21,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import httpx
-from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
@@ -29,7 +29,10 @@ from pydantic import BaseModel, Field
 
 import db
 import ig
+import imagem
+import pivot
 import report
+import watcher
 
 BASE = Path(__file__).resolve().parent
 RAIZ = BASE.parent
@@ -53,6 +56,9 @@ ORIGENS = [o.strip() for o in os.getenv("PRUMO_ORIGENS", "").split(",") if o.str
 PAGINAS = ("index", "login", "painel", "precos", "politica")
 
 ULTIMO_PING = 0.0
+LIMITE_ALVOS = int(os.getenv("LIMITE_ALVOS", "5"))
+VIGIA_MINUTOS = int(os.getenv("VIGIA_MINUTOS", "15"))
+VIGIA: watcher.Vigia | None = None
 
 
 # ---------------------------------------------------------------- auth
@@ -154,6 +160,11 @@ class LaudoEntrada(BaseModel):
     titulo: str = Field(default="Dossiê de identidade digital", max_length=160)
 
 
+class PivoEntrada(BaseModel):
+    tipo: str = Field(pattern="^(username|email|telefone)$")
+    valor: str = Field(min_length=3, max_length=180)
+
+
 # ---------------------------------------------------------------- app
 
 app = FastAPI(title="PRUMO API", version=VERSAO, docs_url="/api/docs", redoc_url=None)
@@ -169,9 +180,20 @@ app.add_middleware(
 
 @app.on_event("startup")
 def iniciar() -> None:
+    global VIGIA
     db.iniciar()
     if SEGREDO.startswith("troque"):
         print("[aviso] PRUMO_SEGREDO padrão em uso. Troque antes de expor o serviço.")
+    if ig.configurado():
+        VIGIA = watcher.Vigia(VIGIA_MINUTOS * 60, ao_evento=_evento_do_vigia)
+        VIGIA.start()
+        print(f"[vigia] ativo · ciclo de {VIGIA_MINUTOS} min · {ig.modo()}")
+
+
+@app.on_event("shutdown")
+def encerrar() -> None:
+    if VIGIA:
+        VIGIA.parar()
 
 
 # ---------------------------------------------------------------- sistema
@@ -195,7 +217,9 @@ def saude() -> dict:
         "instagram": ig.modo(),
         "whatsapp": "ponte ativa" if ponte_viva else "sem sinal",
         "alvos": len(db.listar_alvos()),
+        "limite_alvos": LIMITE_ALVOS,
         "eventos": len(db.listar_eventos(limite=1000)),
+        "vigia": VIGIA.status() if VIGIA else {"ativo": False},
     }
 
 
@@ -239,6 +263,12 @@ def alvos(papel: str = Depends(sessao)) -> list[dict]:
 
 @app.post("/api/alvos")
 def criar(corpo: AlvoEntrada, papel: str = Depends(sessao)) -> dict:
+    if len(db.listar_alvos()) >= LIMITE_ALVOS:
+        raise HTTPException(
+            409,
+            f"Limite de {LIMITE_ALVOS} alvos do plano atingido. Remova um alvo ou amplie o plano.",
+        )
+
     valor = _normalizar(corpo.tipo, corpo.valor)
     existentes = [a for a in db.listar_alvos() if a["tipo"] == corpo.tipo and a["valor"] == valor]
     if existentes:
@@ -323,6 +353,57 @@ def perfil(usuario: str, papel: str = Depends(sessao)) -> dict:
     return dado
 
 
+# ---------------------------------------------------------------- pivô e imagem
+
+@app.post("/api/pivo")
+def pivo(corpo: PivoEntrada, papel: str = Depends(sessao)) -> dict:
+    try:
+        return pivot.consultar(corpo.tipo, corpo.valor)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+
+@app.post("/api/imagem")
+def analisar_imagem(
+    arquivo: UploadFile | None = File(default=None),
+    url: str | None = Form(default=None),
+    alvo_id: str | None = Form(default=None),
+    papel: str = Depends(sessao),
+) -> dict:
+    try:
+        if arquivo is not None:
+            conteudo = arquivo.file.read()
+            if not conteudo:
+                raise ValueError("Arquivo vazio.")
+            dado = imagem.analisar_bytes(conteudo, origem=arquivo.filename or "upload")
+        elif url:
+            dado = imagem.analisar_url(url)
+        else:
+            raise ValueError("Envie um arquivo ou informe uma URL.")
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+
+    if alvo_id and db.obter_alvo(alvo_id):
+        db.registrar_evento(
+            alvo_id,
+            "imagem",
+            {
+                "hash": dado["hash_sha256"],
+                "origem": dado["origem"],
+                "gps": dado.get("gps"),
+            },
+            fonte="analise/imagem",
+        )
+    return dado
+
+
+@app.get("/api/vigia")
+def status_vigia(papel: str = Depends(sessao)) -> dict:
+    if not VIGIA:
+        return {"ativo": False, "motivo": "Instagram não configurado"}
+    return VIGIA.status()
+
+
 # ---------------------------------------------------------------- laudos
 
 @app.get("/api/laudos")
@@ -365,6 +446,11 @@ def abrir_laudo(arquivo: str, papel: str = Depends(sessao)):
 
 
 # ---------------------------------------------------------------- telegram
+
+def _evento_do_vigia(alvo_id: str, tipo: str, payload: dict) -> None:
+    """Evento gerado dentro do servidor também precisa tocar o Telegram."""
+    _alertar_telegram(alvo_id, tipo, payload)
+
 
 def _chat_id() -> str:
     """Chat configurado no .env; se vazio, pega o primeiro que falou com o bot."""

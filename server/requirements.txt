@@ -3,3 +3,6 @@ uvicorn[standard]==0.34.0
 httpx==0.28.1
 python-dotenv==1.0.1
 instaloader==4.16.1
+Pillow==13.0.0
+phonenumbers==9.0.45
+python-multipart==0.0.20
