@@ -200,11 +200,18 @@ def encerrar() -> None:
 
 @app.get("/api/health")
 def saude() -> dict:
-    ultimo = db.listar_eventos(limite=1)
+    ultimo = next(
+        (
+            e
+            for e in db.listar_eventos(limite=50)
+            if str(e.get("fonte", "")).startswith("bridge")
+        ),
+        None,
+    )
     ponte_viva = False
     if ultimo:
         try:
-            marca = datetime.fromisoformat(ultimo[0]["criado_em"])
+            marca = datetime.fromisoformat(ultimo["criado_em"])
             ponte_viva = (datetime.now(timezone.utc) - marca).total_seconds() < 600
         except ValueError:
             ponte_viva = False
@@ -510,11 +517,15 @@ def telegram_teste(papel: str = Depends(sessao)) -> dict:
             "Nenhum chat encontrado. Abra o bot no Telegram e mande /start, depois teste de novo.",
         )
 
-    resposta = httpx.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        json={"chat_id": chat, "text": "PRUMO · teste de canal. Se chegou, o alerta está ligado."},
-        timeout=10,
-    )
+    try:
+        resposta = httpx.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat, "text": "PRUMO · teste de canal. Se chegou, o alerta está ligado."},
+            timeout=15,
+        )
+    except httpx.HTTPError as exc:
+        raise HTTPException(502, f"Falha de rede ao falar com o Telegram: {exc}") from exc
+
     if resposta.status_code >= 400:
         raise HTTPException(502, f"Telegram recusou: {resposta.text[:200]}")
     return {"enviado": True, "chat": chat}
